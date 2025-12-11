@@ -1,0 +1,48 @@
+﻿@* @model IEnumerable<InAndOut.Models.Item> *@
+
+@model InAndOut.Models.Item
+<form method="post" asp-action="Create">
+    @Html.AntiForgeryToken()
+    <div class="border p-3">
+        <div class="form-group row">
+            <h2 class="text-black-50 pl-3">Add Item</h2>            
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="form-group row mb-2">
+                    <div class="col-4">
+                        <label asp-for="ItemName"></label>
+                       
+                    </div>
+                    <div class="col-4">
+                        <label asp-for="Borrower"></label>
+                    </div>
+                    <div class="col-4">
+                        <label asp-for="Lender"></label>
+                    </div>
+                </div>
+                <div class="form-group row mb-2">
+                    <div class="col-4">
+                        <input asp-for="ItemName"/>
+                    </div>
+                    <div class="col-4">
+                        <input asp-for="Borrower"/>
+                    </div>
+                    <div class="col-4">
+                       <input asp-for="Lender" />
+                    </div>
+                </div>
+                <div class="form-group row mt-2">
+                    <div class="col-8 offset-2 row">
+                        <div class="col">
+                           <input type="submit" class="btn btn-info w-75" value="create"/>
+                        </div>
+                        <div class="col">
+                           <a  class="btn btn-danger w-75"  asp-controller="Item" asp-action="Index">Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
